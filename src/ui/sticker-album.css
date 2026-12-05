@@ -86,8 +86,10 @@
   min-height: 0;
   width: min(1100px, 100%);
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(clamp(96px, 14vmin, 130px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(clamp(132px, 19vmin, 172px), 1fr));
   align-content: start;
+  /* 줄 높이 = 칸 내용만큼 (화면 높이에 맞춰 줄이 눌리지 않게, 넘치면 아래로 넘겨 보기) */
+  grid-auto-rows: max-content;
   gap: clamp(8px, 1.6vmin, 14px);
   overflow-y: auto;
   padding: 6px 4px 12px;
@@ -97,24 +99,35 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 3px;
   min-height: 64px;
+  padding: 8px 6px 10px !important;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.6) !important;
+}
+.al-cell.is-on {
+  background: rgba(255, 250, 235, 0.95) !important;
+  box-shadow: 0 0 0 3px #ffe6a3;
 }
 .al-badge {
   position: relative;
-  width: clamp(76px, 11.5vmin, 104px);
-  aspect-ratio: 1;
-  padding: 14%;
+  flex: none;
+  /* 너비·높이를 함께 정한다 (aspect-ratio 만 쓰면 버튼 안에서 높이가 0이 되어 칸이 겹침) */
+  width: clamp(70px, 10.5vmin, 96px);
+  height: clamp(70px, 10.5vmin, 96px);
+  /* 여백은 고정 px (% 는 칸 전체 너비 기준이라 그림이 작아지거나 0이 됨) */
+  padding: 12px;
   box-sizing: border-box;
   border-radius: 50%;
   background: #f2edf7;
   border: 4px dashed #d9cde6;
 }
 .al-badge svg {
+  display: block;
   width: 100%;
   height: 100%;
-  opacity: 0.18;
-  filter: grayscale(1);
+  opacity: 0.45;
+  filter: grayscale(0.7);
 }
 .al-q {
   position: absolute;
@@ -149,7 +162,113 @@
   line-height: 1.15;
 }
 .al-cell:not(.is-on) .al-name {
-  color: #b9a8d0;
+  color: #8f7fa8;
+}
+/* 미션: 무엇을 몇 번 */
+.al-goal {
+  font-size: clamp(13px, 2vmin, 17px);
+  line-height: 1.2;
+  text-align: center;
+  color: #7d6a90;
+  min-height: 2.4em;
+}
+.al-prog {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  justify-content: center;
+}
+.al-prog b {
+  font-size: clamp(14px, 2.2vmin, 18px);
+  color: #b07fd8;
+}
+.al-prog .al-bar {
+  flex: 1;
+  max-width: 70%;
+}
+.al-done {
+  padding: 2px 12px;
+  border-radius: 999px;
+  background: #ffd36e;
+  color: #fff;
+  font-size: clamp(14px, 2.2vmin, 18px);
+  text-shadow: 0 1px 0 rgba(200, 140, 40, 0.5);
+}
+
+/* 크게 보기 (스티커를 톡하면 아래에 큰 카드, 톡하면 닫힘) */
+.al-detail {
+  position: absolute;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  width: min(620px, calc(100% - 32px));
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-radius: 30px;
+  background: #fffaf3;
+  border: 5px solid #ffd1e6;
+  box-shadow: 0 8px 0 rgba(120, 100, 160, 0.2);
+  cursor: pointer;
+}
+.al-detail[hidden] {
+  display: none;
+}
+.al-detail.is-pop {
+  animation: al-detail-in 0.3s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+@keyframes al-detail-in {
+  from { transform: translate(-50%, 30px); opacity: 0; }
+  to { transform: translate(-50%, 0); opacity: 1; }
+}
+.al-big {
+  flex: none;
+  width: clamp(110px, 18vmin, 150px) !important;
+  height: clamp(110px, 18vmin, 150px) !important;
+  padding: 20px !important;
+}
+.al-big.is-on svg {
+  opacity: 1;
+  filter: none;
+}
+.al-big.is-on {
+  background: #fff;
+  border: 5px solid #fff;
+  box-shadow: 0 0 0 3px #ffd1e6;
+}
+.al-dtext {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.al-dname {
+  font-size: clamp(24px, 4vmin, 34px);
+  color: #ff6fae;
+}
+.al-dname small {
+  font-size: 0.6em;
+  color: #b07fd8;
+}
+.al-dgoal {
+  font-size: clamp(22px, 3.6vmin, 30px);
+}
+.al-dprog {
+  justify-content: flex-start;
+}
+.al-dprog .al-bar {
+  height: 14px;
+}
+.al-dprog b {
+  font-size: clamp(20px, 3.2vmin, 26px);
+}
+.al-dhint {
+  font-size: clamp(16px, 2.6vmin, 21px);
+  color: #8f7fa8;
 }
 .al-bar {
   width: 70%;
@@ -229,4 +348,10 @@
 .hud-album {
   left: calc(max(16px, env(safe-area-inset-left)) + 276px) !important;
   border-color: #ffd36e !important;
+}
+
+@media (max-width: 1240px) {
+  .sticker-toast {
+    top: calc(max(16px, env(safe-area-inset-top)) + 184px);
+  }
 }

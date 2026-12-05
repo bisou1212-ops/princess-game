@@ -50,6 +50,12 @@
 .hud-tracker[hidden] {
   display: none;
 }
+/* 왼쪽 위 버튼 4개(드레스룸·지도·카드·앨범)와 겹치지 않게: 화면이 좁으면 버튼 줄 아래로 */
+@media (max-width: 1240px) {
+  .hud-tracker {
+    top: calc(max(16px, env(safe-area-inset-top)) + 94px);
+  }
+}
 .hud-tracker .slot {
   width: 52px;
   height: 52px;

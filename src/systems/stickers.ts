@@ -9,6 +9,8 @@ export interface StickerDef {
   id: string;
   name: string;
   en: string;
+  /** 앨범에 보이는 짧은 미션 ("꽃 10송이 모으기") */
+  goal: string;
   icon: string;
   counter: string;
   at: number;

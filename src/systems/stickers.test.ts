@@ -8,6 +8,7 @@ describe('스티커 앨범', () => {
     for (const s of STICKERS) {
       expect(s.at).toBeGreaterThan(0);
       expect(s.hint.length).toBeGreaterThan(0);
+      expect(s.goal.length).toBeGreaterThan(0);
     }
   });
 

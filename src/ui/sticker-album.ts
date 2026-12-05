@@ -29,6 +29,12 @@ export class StickerAlbum {
     this.el.hidden = true;
     parent.appendChild(this.el);
     this.el.addEventListener('click', (e) => {
+      // 크게 보기 카드는 톡하면 닫힘
+      const detail = (e.target as HTMLElement).closest<HTMLElement>('.al-detail');
+      if (detail) {
+        detail.hidden = true;
+        return;
+      }
       const b = (e.target as HTMLElement).closest<HTMLElement>('[data-act]');
       if (!b) return;
       if (b.dataset.act === 'close') this.onClose();
@@ -51,17 +57,21 @@ export class StickerAlbum {
       const has = this.book.earned.has(s.id);
       const isNew = this.book.unseen.has(s.id);
       const p = Math.round(this.book.progress(s) * 100);
-      return `<button class="al-cell${has ? ' is-on' : ''}${isNew ? ' is-new' : ''}" data-act="sticker" data-id="${s.id}" aria-label="${has ? s.name : '아직 없는 스티커'}">
-        <span class="al-badge">${stickerIcon(s.icon)}${has ? '' : '<span class="al-q">?</span>'}</span>
-        <span class="al-name">${has ? s.name : '???'}</span>
-        ${has ? '' : `<span class="al-bar"><i style="width:${p}%"></i></span>`}
+      const n = Math.min(this.book.count(s.counter), s.at);
+      // 이름·미션(무엇을 몇 번)·지금까지 한 만큼을 늘 보여 준다
+      return `<button class="al-cell${has ? ' is-on' : ''}${isNew ? ' is-new' : ''}" data-act="sticker" data-id="${s.id}" aria-label="${s.name}: ${s.goal}">
+        <span class="al-badge">${stickerIcon(s.icon)}</span>
+        <span class="al-name">${s.name}</span>
+        <span class="al-goal">${s.goal}</span>
+        ${has ? '<span class="al-done">완료!</span>' : `<span class="al-prog"><span class="al-bar"><i style="width:${p}%"></i></span><b>${n}/${s.at}</b></span>`}
       </button>`;
     }).join('');
     this.el.innerHTML = `<div class="al-head"><span class="al-round" aria-hidden="true" style="visibility:hidden"></span>
         <div class="al-title">스티커 앨범 <small>Sticker album</small></div>
         <button class="al-round al-close" data-act="close" aria-label="닫기">${checkIcon()}</button></div>
       <div class="al-count"><b>${got}</b> / ${total}</div>
-      <div class="al-page">${cells}</div>`;
+      <div class="al-page">${cells}</div>
+      <div class="al-detail" hidden></div>`;
     this.el.hidden = false;
     sfx('page');
     const v = getCharacter('princess').voice;
@@ -82,12 +92,29 @@ export class StickerAlbum {
     el.classList.remove('is-tap');
     void el.offsetWidth;
     el.classList.add('is-tap');
-    if (this.book.earned.has(id)) {
+    const has = this.book.earned.has(id);
+    const n = Math.min(this.book.count(s.counter), s.at);
+    // 크게 보기: 스티커·이름·미션·지금까지 한 만큼·얻는 방법
+    const detail = this.el.querySelector<HTMLElement>('.al-detail');
+    if (detail) {
+      detail.innerHTML = `<span class="al-badge al-big${has ? ' is-on' : ''}">${stickerIcon(s.icon)}</span>
+        <span class="al-dtext">
+          <span class="al-dname">${s.name} <small>${s.en}</small></span>
+          <span class="al-dgoal">${s.goal}</span>
+          ${has ? '<span class="al-done">완료! 스티커를 받았어요</span>' : `<span class="al-prog al-dprog"><span class="al-bar"><i style="width:${Math.round(this.book.progress(s) * 100)}%"></i></span><b>${n} / ${s.at}</b></span><span class="al-dhint">${s.hint}</span>`}
+        </span>`;
+      detail.hidden = false;
+      detail.classList.remove('is-pop');
+      void detail.offsetWidth;
+      detail.classList.add('is-pop');
+    }
+    if (has) {
       sfx('sparkle');
       this.speaker.speak(`${s.name}!`, { ...v, mood: 'excited', onEnd: () => this.speaker.speak(`${s.en}!`, { lang: 'en-US', pitch: v.pitch, rate: v.rate, mood: 'excited' }) });
     } else {
       sfx('tap');
-      this.speaker.speak(s.hint, { ...v, mood: 'curious' });
+      // 미션 → 얻는 방법 (글자로 보이는 것을 그대로 읽어 줌)
+      this.speaker.speak(`${s.name}. ${s.goal}!`, { ...v, mood: 'curious', onEnd: () => this.speaker.speak(s.hint, { ...v, mood: 'happy' }) });
     }
   }
 
