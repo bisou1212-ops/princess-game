@@ -48,4 +48,13 @@ describe('플레이 시간', () => {
     const ev = run(t, 700);
     expect(ev.map((e) => e[1])).toEqual(['warn', 'bedtime']);
   });
+
+  it('어른이 시간 제한을 끄면 잠에서 깨고 다시 잠들지 않는다', () => {
+    const t = new PlayTimer(1);
+    for (let i = 0; i < 200; i++) t.tick(1);
+    expect(t.asleep).toBe(true);
+    t.extend(0);
+    expect(t.asleep).toBe(false);
+    for (let i = 0; i < 5000; i++) expect(t.tick(1)).toBeNull();
+  });
 });

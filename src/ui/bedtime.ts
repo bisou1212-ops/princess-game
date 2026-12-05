@@ -48,7 +48,8 @@ export class BedtimeScreen {
         <div class="bt-zzz"><b>Z</b><b>z</b><b>z</b></div>
       </div>
       <p class="bt-say"></p>
-      <button class="bt-adult" data-act="adult" aria-label="부모 설정">${gearIcon()}</button>`;
+      <button class="bt-adult" data-act="adult" aria-label="부모 설정">${gearIcon()}</button>
+      <span class="bt-adult-note">어른: 톱니를 누르면 더 놀 수 있어요</span>`;
     this.say(lines);
   }
 

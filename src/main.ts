@@ -3,7 +3,7 @@ import { createRenderer, bindResize, setMaxPixelRatio } from './core/renderer';
 import { PerfGovernor, perfSettings } from './core/quality';
 import { CheckOverlay } from './ui/check-overlay';
 import { ParentPanel } from './ui/parent-panel';
-import { loadSettings, SPEECH_RATE } from './core/settings';
+import { loadSettings, saveSettings, SPEECH_RATE } from './core/settings';
 import { sound, sfx, type Tune } from './core/sound';
 import { createLook } from './core/look';
 import { registerServiceWorker } from './core/pwa';
@@ -546,8 +546,12 @@ async function start() {
     playedMinutes: () => Math.floor(playTimer.used / 60),
     onContinue: (min) => {
       parentPanel.close();
-      if (min <= 0) return; // 오늘은 그만: 계속 잠
-      playTimer.extend(min);
+      if (min === 0) return; // 오늘은 그만: 계속 잠
+      if (min < 0) {
+        // 시간 제한 끄기: 설정에 저장 (다시 켜도 잠들지 않게)
+        saveSettings({ ...loadSettings(), playMinutes: 0 });
+        playTimer.extend(0); // 잠 깨기 + 제한 없음
+      } else playTimer.extend(min);
       bedtime.hide();
       try {
         localStorage.removeItem(SLEEP_KEY);

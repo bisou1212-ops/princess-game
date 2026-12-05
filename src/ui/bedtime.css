@@ -132,16 +132,26 @@
 }
 .bt-adult {
   position: absolute;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
-  width: 44px;
-  height: 44px;
-  padding: 8px;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(14px, env(safe-area-inset-bottom));
+  width: 64px;
+  height: 64px;
+  padding: 12px;
   border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.22);
+  color: rgba(255, 255, 255, 0.85);
   cursor: pointer;
+}
+/* 어른에게만 보이는 작은 안내 (아이는 곱셈 잠금을 못 풀어요) */
+.bt-adult-note {
+  position: absolute;
+  right: max(14px, env(safe-area-inset-right));
+  bottom: max(86px, calc(env(safe-area-inset-bottom) + 86px));
+  text-align: right;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  pointer-events: none;
 }
 .bt-adult svg {
   width: 100%;

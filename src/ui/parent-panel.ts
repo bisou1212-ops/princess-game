@@ -27,6 +27,7 @@ export interface ParentDeps {
   /** 이번에 논 시간(분) */
   playedMinutes(): number;
   /** 잠자리 화면에서: min 분 더 놀기 (0 = 오늘은 그만, 계속 잠) */
+  /** 잠자리에서 더 놀기: min 분 더 (0 = 오늘은 그만, -1 = 시간 제한 끄기) */
   onContinue(min: number): void;
   /** 저장 지우고 처음부터 */
   onReset(): Promise<void>;
@@ -192,8 +193,10 @@ export class ParentPanel {
       <div class="pa-row" style="margin-top:12px">
         <button class="pa-btn is-on" data-act="more" data-value="10">10분 더</button>
         <button class="pa-btn" data-act="more" data-value="15">15분 더</button>
+        <button class="pa-btn" data-act="more" data-value="-1">시간 제한 없이</button>
         <button class="pa-btn" data-act="more" data-value="0">오늘은 그만</button>
       </div>
+      <p class="pa-note">'시간 제한 없이'는 플레이 시간을 '정하지 않음'으로 바꿔요. 부모 설정에서 다시 정할 수 있어요.</p>
     </div>`;
   }
 
